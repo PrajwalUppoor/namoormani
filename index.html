@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<title>ನಮ್ ಊರ್ ಮನಿ</title>
+<meta name="claude:search" content="A walk-through 3D village house from the Udupi and Kundapura coast, in Kundapura (Kota) Kannada. Visitors move around in first person: sit on the jagali, draw water from the well, churn buttermilk, sneak papad dough upstairs, climb to the loft, feed and graze the cows, play yard cricket with a coconut-frond bat, heat bath water over a wood fire, husk coconuts, follow the water channel through the areca garden, skim stones on the pond and build sandcastles on the beach. A dog and a cat live here too. In the front room are an old typewriter, a radio, a dial telephone, brass and bronze vessels, and shavige presses you can use. Wind the old wall clock, unwrap steaming kotte kadubu, take an umbrella out in the rain and play chennemane (ali guli mane) with grandmother. Down the road stands a second house of dark carved wood: a great studded door, fluted pillars, a flower carved in the ceiling, lattice corridors round a courtyard, sliding plank shutters, a hanging pendant that spins and an old black handwritten ledger. In the backyard, monkeys raid the bananas until an old gun fired at the sky frightens them off, and an air gun knocks over tins. Under the mango tree, cut the fruit down with a long hooked bamboo pole. Look closely for a spider in its web, grasshopper, ants, snails, a millipede and a centipede; crabs peep out of the beach sand beside a rock sea wall, a shy peacock visits and dances, and once in a long while a deer appears. In the prayer room sits a hand-made clay Ganapati. Husk coconuts on an iron husking machine and turn on a garden sprinkler. In the kitchen garden grow Mattu gulla, turmeric, taro, pineapple, cashew, betel, butterfly pea and other flowers; Mangalore cucumbers hang under the verandah ceiling. In the prayer room ring the bell, strike the gong, blow the conch, light incense, offer arati and take prasada, or play the chande, damaru, talas and veena. Beside the cowshed a gobar gas plant turns dung into gas for the kitchen stove. Vintage tiled courtyard home, thotti mane, heritage house game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Anek+Kannada:wght@400;500;650&display=swap">
+<style>
+:root{color-scheme:dark;--ox:#7c2418;--och:#e3a04c;--wood:#26120b;--lime:#fbf1dc;--leaf:#5f8a34}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden;background:#3a1a10;color:var(--lime);font:17px/1.5 "Anek Kannada","Noto Sans Kannada",sans-serif}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #fff;outline-offset:2px}[hidden]{display:none!important}
+small{display:block;font-size:14px;line-height:1.35;opacity:.85;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0;display:block;background:linear-gradient(#6f9cc4,#f0cfa4 58%,#8a4a2c 59%,#5b2a19)}
+#title{position:fixed;inset:0;display:flex;align-items:flex-end;padding:clamp(20px,5vw,64px);background:linear-gradient(75deg,#260f08e6,#260f0880 38%,#260f0800 62%);pointer-events:none}
+#title>div{max-width:560px;pointer-events:auto}
+h1{font:400 clamp(52px,10vw,104px)/1.05 "Akaya Kanadaka","Anek Kannada",serif;margin:0 0 .12em;text-shadow:0 3px 18px #0008}h1 small{font:500 20px/1.3 "Anek Kannada",sans-serif}
+#title p{font-size:19px;margin:0 0 22px;text-shadow:0 1px 6px #000a}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#enter{background:var(--och);color:var(--wood);font-weight:650;font-size:21px;padding:12px 30px;border-radius:6px;min-height:54px}#enter:hover{background:#f4b863}#enter:disabled{background:#8a6b45;cursor:wait}
+.tog{background:#26120bcc;padding:9px 16px;border-radius:6px;min-height:44px}.tog[aria-pressed=true]{background:var(--lime);color:var(--wood)}
+#load{height:4px;background:#fff3;margin:0 0 16px;border-radius:2px;overflow:hidden}#load i{display:block;height:100%;width:6%;background:var(--och);transition:width .3s}
+@media(max-aspect-ratio:4/5){#title{background:linear-gradient(0deg,#260f08f2,#260f08a0 45%,#260f0800 75%)}}
+</style>
+<canvas id="view" tabindex="0" aria-label="ಊರ್ ಮನಿ — 3D walk-through of a traditional house"></canvas>
+<section id="title"><div>
+<h1 data-l="title">ನಮ್ ಊರ್ ಮನಿ</h1>
+<p data-l="sub">ಹೆಂಚಿನ್ ಮನಿ, ತೊಟ್ಟಿ, ಜಗ್ಲಿ, ಬಾವಿ, ತ್ವಾಟ… ಎಲ್ಲಾ ಹಾಂಗೇ ಇತ್ತ್. ಒಂದ್ ಸರ್ತಿ ತಿರ್ಗಾಡ್ಕಂಡ್ ಬನ್ನಿ.</p>
+<div id="load"><i id="lb"></i></div>
+<div class="row"><button id="enter" disabled>ಚೂರ್ ನಿಲ್ಲಿ…</button></div>
+</div></section>
+
+<style>
+#bar{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}#bar>*{pointer-events:auto}
+#bar button{background:#26120bd9;border-radius:6px;padding:7px 14px;min-height:44px;font-weight:500}#bar button:hover{background:var(--ox)}#bar button[aria-pressed=true]{background:var(--och);color:var(--wood)}#bar button[aria-pressed=false]#snd,#bar button[aria-pressed=false]#talk{opacity:.6}
+#bar small{font-size:13px}#bar .sp{flex:1;pointer-events:none}#bgo{background:var(--ox)!important}#n{font-variant-numeric:tabular-nums;margin-inline-start:6px;color:var(--och);font-weight:650}
+claude-share{--claude-color:#fbf1dc;--claude-background:#26120bd9;--claude-radius:6px;--claude-height:44px}
+.pan{position:fixed;top:68px;left:12px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 150px);overflow:auto;background:#26120b;z-index:5;border-radius:8px;padding:16px;overscroll-behavior:contain}
+.pan h2{margin:0 0 10px;font:400 28px/1.1 "Akaya Kanadaka","Anek Kannada",serif;color:var(--och)}
+#places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#places button{background:#5a2616;border-radius:6px;padding:9px 12px;min-height:48px;text-align:start;line-height:1.3}#places button:hover{background:var(--ox)}
+#items{list-style:none;margin:0;padding:0}#items li{padding:7px 0 7px 32px;position:relative;line-height:1.35;border-bottom:1px solid #ffffff1c}#items li::before{content:"";position:absolute;left:4px;top:10px;width:15px;height:15px;border:2px solid var(--och);border-radius:50%}#items li.ok::before{background:var(--och)}#items li.ok{opacity:.72}
+#labs{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;pointer-events:auto;background:#fbf1dcf0;color:var(--wood);border-radius:6px;padding:7px 13px;min-height:40px;font-weight:500;line-height:1.25;max-width:260px;box-shadow:0 2px 10px #0006;white-space:normal}
+.lab.main{background:var(--och);font-weight:650;font-size:18px}.lab.old{background:#26120bd9;color:var(--lime)}.lab.far{padding:0;min-height:0;width:18px;height:18px;border-radius:50%;border:4px solid #fbf1dc;background:var(--ox);overflow:hidden}.lab.far>*{display:none}.lab.far::after{content:"";position:absolute;inset:-14px}
+@media(hover:hover) and (pointer:fine){.lab.main::after{content:"E";display:inline-block;margin-inline-start:10px;padding:0 8px;border:2px solid;border-radius:5px;font-size:14px}}
+#jot{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;padding:0 14px}#jot>*{pointer-events:auto}
+#cap{background:#26120be8;border-radius:8px;padding:12px 20px;font-size:20px;max-width:680px;text-align:center;pointer-events:none}#cap small{font-size:15px;margin-top:3px}
+#help{background:#26120ba6;border-radius:6px;padding:7px 14px;font-size:15px;text-align:center;pointer-events:none}
+#tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#tools button{background:#26120bd9;border-radius:6px;padding:8px 14px;min-height:46px;font-weight:500;line-height:1.25}#tools button[aria-pressed=true]{background:var(--lime);color:var(--wood)}
+.lil-gui.root{top:74px!important;right:12px!important;max-height:calc(100dvh - 90px)!important;z-index:6}
+#stat{display:flex;gap:12px;align-items:center}#stat button{min-height:58px;border-radius:8px;padding:8px 24px;font-weight:650;user-select:none;-webkit-user-select:none;touch-action:none}#do{background:var(--och);color:var(--wood);font-size:19px}#do:active{background:#f4b863}#leave{background:#26120bd9}
+#ring{width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--och) calc(var(--p,0)*1turn),#26120bd9 0);display:grid;place-items:center}#ring::after{content:"";width:36px;height:36px;border-radius:50%;background:#26120b}
+#card{position:fixed;right:16px;top:50%;transform:translateY(-50%);width:min(330px,calc(100vw - 32px));background:var(--lime);color:var(--wood);border-radius:8px;padding:20px;box-shadow:0 8px 40px #0008}#ct{font:400 32px/1.15 "Akaya Kanadaka","Anek Kannada",serif;color:var(--ox)}#ct small{font:500 15px/1.4 "Anek Kannada",sans-serif;color:var(--wood)}#cb{margin:10px 0 16px}#cb small{margin-top:8px;font-size:15px}#cx{background:var(--ox);color:var(--lime);border-radius:6px;padding:8px 20px;min-height:44px}
+#joy{position:fixed;width:104px;height:104px;margin:-52px;border-radius:50%;background:#fbf1dc2e;border:2px solid #fbf1dc80;display:grid;place-items:center;pointer-events:none}#joy i{width:44px;height:44px;border-radius:50%;background:#fbf1dccc}
+#aim{position:fixed;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #0008,inset 0 0 0 1px #0008;pointer-events:none}
+#aim.dot{width:7px;height:7px;margin:-3.5px;border:0;background:#fff;opacity:.6}
+#hop{position:fixed;right:18px;bottom:104px;width:68px;height:68px;border-radius:50%;border:0;background:#2a150bd9;color:#fdf3df;font:650 18px 'Anek Kannada',sans-serif;touch-action:manipulation}#hop[hidden]{display:none}
+#fade{position:fixed;inset:0;background:#160904;opacity:0;pointer-events:none;transition:opacity .36s}#fade.on{opacity:1}
+@media(max-width:600px){#bar{gap:6px}#bar button{padding:6px 10px;font-size:15px}#bar .sp{display:none}#cap{font-size:18px}.lab{max-width:190px}.lab.main{font-size:16px}#card{top:auto;bottom:16px;transform:none}}
+</style>
+<div id="labs"></div>
+<nav id="bar" hidden>
+<button id="bgo" data-l="go"></button><button id="blist"><span data-l="list"></span><span id="n"></span></button><span class="sp"></span>
+<button id="time"></button><button id="rain" aria-pressed="false" data-l="rain"></button><button id="snd" aria-pressed="true" data-l="sound"></button><button id="talk" aria-pressed="true" data-l="voice"></button><button id="tch" aria-pressed="false" hidden></button><button id="kode" aria-pressed="false" data-l="kode" hidden></button><button id="gfx" data-l="gfx"></button><claude-share></claude-share>
+</nav>
+<div class="pan" id="pgo" hidden><h2 data-l="go"></h2><div id="places"></div></div>
+<div class="pan" id="plist" hidden><h2 data-l="list"></h2><ul id="items"></ul></div>
+<aside id="card" hidden><div id="ct"></div><div id="cb"></div><button id="cx" data-l="close"></button></aside>
+<div id="jot" hidden><div id="help" hidden></div><div id="cap" role="status" hidden></div><div id="tools" hidden></div><div id="stat" hidden><span id="ring"></span><button id="do"></button><button id="leave"></button></div></div>
+<button id="hop" hidden></button><div id="joy" hidden><i></i></div><div id="aim" hidden></div><div id="fade"></div>
+
+<script>
+(async () => {
+  const bar = document.getElementById('lb'), b = document.getElementById('enter'), go = p => bar.style.width = 4 + p * 96 + '%', nap = () => new Promise(r => setTimeout(r, 20));
+  const js = u => new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = () => no(new Error(u)); document.body.append(s); });
+  const PARTS = 'shade.js lines.js kit.js house.js models.js life.js shore.js mane.js voices.js sound.js post.js main.js kai_m.js kai.js more.js retro.js retro2.js mane2.js hittlu.js mavu.js hula.js navilu.js ganapa.js murti.js sulyo.js gida.js puje.js gobar.js kadal.js billu.js bombi_m.js bombi.js bercha_m.js bercha.js gaala.js naga_m.js naga.js kaadu.js hasru.js ghatta_m.js kallu.js ghatta.js setuve.js jala.js adike.js balli.js gaadi.js kodi.js deepa.js hasta.js tex.js vega.js'.split(' ');
+  try {
+    /* every part starts coming down at once; they are only put together in order */ for (const u of PARTS) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = u; document.head.append(l); }
+    await js('https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js'); go(.1);
+    for (const u of ['shade.js', 'lines.js', 'kit.js', 'house.js', 'models.js', 'life.js', 'shore.js', 'mane.js', 'voices.js', 'sound.js', 'post.js']) await js(u);
+    await Promise.all([loadTextures(p => go(.1 + p * .6)), window.DUMP ? 0 : loadGI(() => { }), loadSkies()]); makeMaterials(); await nap(); buildHouse(); go(.8); await nap(); buildLife(); buildShore(); buildMane(); go(.92); await nap(); await js('main.js'); await js('kai_m.js'); await js('kai.js'); await js('more.js'); await js('retro.js'); await js('retro2.js'); await js('mane2.js'); await js('hittlu.js'); await js('mavu.js'); await js('hula.js'); await js('navilu.js'); await js('ganapa.js'); await js('murti.js'); await js('sulyo.js'); await js('gida.js'); await js('puje.js'); await js('gobar.js'); await js('kadal.js'); await js('billu.js'); await js('bombi_m.js'); await js('bombi.js'); await js('bercha_m.js'); await js('bercha.js'); await js('gaala.js'); await js('naga_m.js'); await js('naga.js'); await js('kaadu.js'); await js('hasru.js'); await js('ghatta_m.js'); await js('kallu.js'); await js('ghatta.js'); await js('setuve.js'); await js('jala.js'); await js('adike.js'); await js('balli.js'); await js('gaadi.js'); await js('kodi.js'); await js('deepa.js'); await js('hasta.js'); await js('tex.js'); await js('vega.js'); go(1);
+    b.disabled = false; b.dataset.l = 'enter'; words(); document.getElementById('load').style.visibility = 'hidden';
+    /* the carved stones of the far places, and packed pictures, follow while you are already at home */ (async () => { for (const u of 'kaadu_m.js linga_m.js bobb_m.js daiva_m.js'.split(' ')) { try { await js(u); late9(); } catch { } await new Promise(r => setTimeout(r, 120)); } window.LATE = 1; if (!window.HOLD || window.TESTQ) Q.packed = await TC.pack(); })();
+  } catch (e) { b.textContent = 'ಮನಿ ತೆರಿಲಿಲ್ಲ. ಪುಟ ಮತ್ತೊಂದ್ ಸರ್ತಿ ತೆರಿನಿ.'; console.error(e); }
+})();
+</script>
+</body>
+</html>
