@@ -1,0 +1,29 @@
+# Render Blueprint: a free static site. Every push to the connected branch redeploys it.
+services:
+  - type: web
+    name: namoormani
+    runtime: static
+    # Copies only the game's own files, so .git, notes and reports are never served.
+    buildCommand: rm -rf dist && mkdir dist && cp -r index.html *.js dolls gi gi2 sky tex voice dist/ && rm -f dist/voice/*.json
+    staticPublishPath: ./dist
+    headers:
+      # Pictures and voices rarely change: returning players do not download them again for a while.
+      # (index.html and the scripts keep Render's default, so an update never mixes old and new code.)
+      - path: /voice/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /tex/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /sky/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /gi/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /gi2/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /dolls/*
+        name: Cache-Control
+        value: public, max-age=604800

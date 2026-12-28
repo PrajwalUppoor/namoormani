@@ -1,4 +1,4 @@
-/* Everything you hear. Effects are synthesised here; voices come from the voice/ folder or the viewer's device. */
+/* Everything you hear. Effects are synthesised here; voices come from the voice/ folder, or the viewer's device if a clip is missing. */
 let ac, out, room, roomIn, nb, snd = true, talkOn = true, where = null; const lp = {};
 function audio() {
   if (ac) return; try {
@@ -77,7 +77,8 @@ async function speak(text) {
   const file = async () => { const b = buf[key] ||= await ac.decodeAudioData(await (await fetch(`voice/${key}.mp3`)).arrayBuffer()); if (id !== spokeN) return; src = ac.createBufferSource(); src.buffer = b; const g = ac.createGain(); g.gain.value = 1.5; const p = Q[w], d = p ? Math.hypot(p.position.x - cam.position.x, p.position.z - cam.position.z) + Math.abs(p.position.y - P.y) : 99; src.connect(g); if (d < 7) g.connect(pan([p.position.x, p.position.y + .75, p.position.z], 3)); else { g.connect(out); g.connect(roomIn); } src.onended = over; begun(w); src.start(); };
   const quiet = () => { if (id === spokeN) capT = Math.min(capT, 7); };
   try {
-    if (same && f.real) return await file();
+    /* our own clip first, so every visitor hears the same voice; the device's voice only if the clip fails */
+    if (same) try { return await file(); } catch (e) { if (id !== spokeN) return; }
     const all = KN(), man = v => /gagan|knm|\bmale\b/i.test(v.name + ' ' + v.voiceURI) && !/female/i.test(v.name), kn = all;
     if (kn && kn.length) { const u = new SpeechSynthesisUtterance(text); u.lang = 'kn-IN'; u.voice = kn.find(v => !man(v)) || kn[0]; u.pitch = { abbi: 1.08, ajji: .82 }[w]; u.rate = { abbi: 1, ajji: .82 }[w]; u.onstart = () => id === spokeN && begun(w); u.onend = over; u.onerror = () => id === spokeN && (same ? file().catch(quiet) : quiet()); speechSynthesis.speak(u); return; }
     if (ctts && !cttsNo) { try { begun(w); await ctts.speak(text, { language: 'kn', rate: w === 'abbi' ? 1 : .88, voice: { abbi: 'airy', ajji: 'buttery' }[w] }); return over(); } catch (e) { speaking = null; if (e?.code === 'not_granted') { cttsNo = true; talkOn = false; return quiet(); } if (e?.code === 'stopped' || id !== spokeN) return quiet(); } }
