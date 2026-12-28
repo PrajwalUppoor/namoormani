@@ -2,7 +2,7 @@
 const $ = i => document.getElementById(i), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(pointer:coarse)').matches;
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: touch, powerPreference: 'high-performance' });
-let ratio = Math.min(devicePixelRatio || 1, 1.15); renderer.outputEncoding = THREE.sRGBEncoding; renderer.physicallyCorrectLights = true; renderer.info.autoReset = false; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+let ratio = Math.min(devicePixelRatio || 1, 1.15); renderer.outputEncoding = THREE.sRGBEncoding; renderer.physicallyCorrectLights = true; renderer.info.autoReset = false; renderer.debug.checkShaderErrors = false; /* asking for errors makes every shader wait its turn */ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const cam = new THREE.PerspectiveCamera(68, 1, .06, 420); scene.add(cam); cam.rotation.order = 'YXZ';
 function size() { renderer.setPixelRatio(ratio); renderer.setSize(innerWidth, innerHeight, false); post.size(renderer.domElement.width, renderer.domElement.height); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < .8 ? 80 : 68; cam.updateProjectionMatrix(); } addEventListener('resize', size); if (touch) { post.tier = 1; GI.uPC.value = 0; } size();
 
@@ -27,7 +27,7 @@ const C = c => Array.isArray(c) ? new THREE.Color().setRGB(...c) : new THREE.Col
 for (const t of TIMES) { for (const k of ['sun', 'hs', 'hg', 'top', 'hor', 'fog']) t[k] = C(t[k]); t.d = V(...t.d).normalize(); }
 const pm = new THREE.PMREMGenerator(renderer), envS = new THREE.Scene(); envS.add(new THREE.Mesh(new THREE.SphereGeometry(50, 24, 16), skyM)); { const f = new THREE.Mesh(new THREE.CircleGeometry(49, 20), new THREE.MeshBasicMaterial({ color: '#5a3b26' })); f.rotation.x = -1.57; f.position.y = -4; envS.add(f); }
 let envT = null, roomT = null, cubeRT = null; const roomCam = () => cubeRT ||= new THREE.CubeCamera(.1, 200, new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: false }));
-function env() { const o = envT, o2 = roomT; envT = pm.fromScene(envS, .02, .1, 100); scene.environment = envT.texture; renderer.toneMapping = THREE.NoToneMapping; sun.shadow.needsUpdate = renderer.shadowMap.needsUpdate = true; const c = roomCam(); c.position.set(0, 1.9, 2.6); const hid = [cam, Q.hang, drops, motes, ...smoke].filter(x => x.visible); hid.forEach(x => x.visible = false); c.update(renderer, scene); hid.forEach(x => x.visible = true); roomT = pm.fromCubemap(c.renderTarget.texture); for (const k in M) if (M[k].defines.ROOM) { M[k].envMap = roomT.texture; M[k].needsUpdate = !o2; } o?.dispose(); o2?.dispose(); renderer.setRenderTarget(null); }
+/* skyOnly: a stand-in until every shader is ready; the room itself is caught afterwards (index.html) */ function env(skyOnly) { const o = envT, o2 = roomT; envT = pm.fromScene(envS, .02, .1, 100); scene.environment = envT.texture; renderer.toneMapping = THREE.NoToneMapping; sun.shadow.needsUpdate = renderer.shadowMap.needsUpdate = true; if (skyOnly) roomT = pm.fromScene(envS, .02, .1, 100); else { const c = roomCam(); c.position.set(0, 1.9, 2.6); const hid = [cam, Q.hang, drops, motes, ...smoke].filter(x => x.visible); hid.forEach(x => x.visible = false); c.update(renderer, scene); hid.forEach(x => x.visible = true); roomT = pm.fromCubemap(c.renderTarget.texture); } for (const k in M) if (M[k].defines.ROOM) { M[k].envMap = roomT.texture; M[k].needsUpdate = !o2; } o?.dispose(); o2?.dispose(); renderer.setRenderTarget(null); }
 const lampLift = () => { let s = 0; for (const p of lamps) { const d = p.position.distanceTo(cam.position); if (d < 6) s += p.intensity * .006 / (1 + d * d * .5); } return s; };
 function light(dt) {
   const T = TIMES[time], a = L0 ? 1 - Math.exp(-dt * 1.6) : 1; if (!L0) { L0 = {}; for (const k in T) L0[k] = T[k].clone ? T[k].clone() : T[k]; }
@@ -220,6 +220,6 @@ function tick(dt) {
   world(dt); for (const f of extra) f(dt); animals(dt); people(dt); fly(dt); cam.updateMatrixWorld(); if (!gpos.f || ++gpos.f > 2) { gpos.f = 1; labels(); }
   if (capT > 0 && (capT -= dt) <= 0) $('cap').hidden = true; if (!$('card').hidden && gpos.card && Math.hypot(P.x - gpos.card[0], P.z - gpos.card[1]) > 2.5) $('card').hidden = true;
 }
-light(1); GI.gMix.value = 1; env(); words(); let last = 0, pace = () => { };
-function loop(t) { requestAnimationFrame(loop); const raw = (t - last) / 1000; last = t; if (document.hidden) return; tick(Math.min(.05, raw || .016)); renderer.info.reset(); post.draw(scene, cam); FX.ms = mix(FX.ms || 16, raw * 1000, .06); pace(raw); }
+light(1); GI.gMix.value = 1; env(!window.HOLD); words(); let last = 0, pace = () => { };
+function loop(t) { requestAnimationFrame(loop); const raw = (t - last) / 1000; last = t; if (document.hidden || !window.BUILT && !window.HOLD) return; tick(Math.min(.05, raw || .016)); renderer.info.reset(); post.draw(scene, cam); FX.ms = mix(FX.ms || 16, raw * 1000, .06); pace(raw); }
 if (!window.HOLD) requestAnimationFrame(loop);
